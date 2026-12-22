@@ -109,20 +109,29 @@ export function StationScene({ portrait }: { portrait: boolean }) {
     }
     Object.assign(r, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 })
 
-    // The train's box on screen (it stands in front of the poster).
+    // The train's box on screen (it stands in front of the poster). Sampled along its length:
+    // up close (phones) its far end can be behind the camera, so only what's in view counts, and
+    // anything running off the left edge stretches the box to the edge.
     const t = sim.trainRect
     x0 = Infinity; y0 = Infinity; x1 = -Infinity; y1 = -Infinity
-    let behind = false
-    for (const cx of [sim.trainX - TRAIN_LEN, sim.trainX + 0.05])
+    let offLeft = false
+    for (let i = 0; i <= 16; i++) {
+      const cx = sim.trainX + 0.05 - (TRAIN_LEN * i) / 16
       for (const cy of [0.36, TRAIN_TOP])
-        for (const cz of [-1.32, 1.32]) {
+        // The far side sits in from its edge: the body's corners are rounded.
+        for (const cz of [-1.0, 1.32]) {
           corner.set(...stationToWorld(cx, cy, cz)).project(camera)
-          if (corner.z > 1) behind = true
+          if (corner.z > 1 || corner.x < -1.2) {
+            offLeft = true
+            continue
+          }
           const sx = ((corner.x + 1) / 2) * size.width
           const sy = ((1 - corner.y) / 2) * size.height
           x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy)
         }
-    Object.assign(t, { x0, y0, x1, y1, on: !behind && x1 > 0 })
+    }
+    if (offLeft) x0 = -100
+    Object.assign(t, { x0, y0, x1, y1, on: x1 > 0 && y1 > y0 })
   })
 
   return (

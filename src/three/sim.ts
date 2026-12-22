@@ -77,7 +77,7 @@ export const POSTER = {
   land: { x: 2.2, y: 3.45, w: 7.8, h: 4.42, px: [1080, 612] as const, cam: [0.6, 3.2, 7.4], look: [1, 3.1, -6.95], trainStop: 0.4 },
   port: { x: 0.6, y: 3.8, w: 4.4, h: 6.36, px: [540, 780] as const, cam: [0.6, 3.8, 7.6], look: [0.6, 3.8, -6.95], trainStop: -0.35 },
   /** Short landscape screens (phones turned sideways): a bigger poster, seen from nearer the platform edge. */
-  short: { x: 1.9, y: 3.7, w: 8.65, h: 4.9, px: [760, 430] as const, cam: [0.6, 3.4, 3.6], look: [1.6, 3.6, -6.95], trainStop: 0.4 },
+  short: { x: 1.9, y: 3.65, w: 9.2, h: 5.21, px: [760, 430] as const, cam: [0.6, 2.7, 5.4], look: [1.7, 3.15, -6.95], trainStop: -0.7 },
 }
 export type PosterLayout = keyof typeof POSTER
 /** Screens this short (phones held sideways) get the compact layouts. */
