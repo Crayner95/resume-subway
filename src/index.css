@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Phones held sideways (and other very short windows): compact card and controls. */
+@custom-variant short (@media (max-height: 500px));
+
+@theme {
+  --font-sans: "Lato", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --font-serif: "Lora", Georgia, serif;
+  --color-charcoal: #1c1c1c;
+  --color-lavender: #f3f1fa;
+
+  --color-ink: #1d223b;
+  --color-ink-80: #363a50;
+  --color-ink-70: #4f5366;
+  --color-muted: #686b7c;
+  --color-line: #e6e6e9;
+  --color-subtle: #f2f3f4;
+  --color-canvas: #fafafb;
+  --color-brand: #506bff;
+  --color-brand-strong: #3252ff;
+  --color-board: #0f1328;
+
+  --color-edu: #f4c427;
+  --color-code: #2eb67d;
+  --color-design: #506bff;
+  --color-ok: #1f8a5c;
+  --color-warn: #8a6d00;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Station wall + backlit lightbox ---------- */
+
+.wall {
+  --spill: 0;
+  background-color: #1c1e22;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% 48%, rgb(255 248 230 / calc(var(--spill) * 0.16)) 0%, transparent 72%),
+    linear-gradient(#121317 1px, transparent 1px),
+    linear-gradient(90deg, #121317 1px, transparent 1px),
+    linear-gradient(180deg, #25282e 0%, #1a1c20 55%, #141518 100%);
+  background-size: 100% 100%, 72px 36px, 72px 36px, 100% 100%;
+}
+
+.frame {
+  position: relative;
+  padding: clamp(8px, 1.1vw, 14px);
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, rgb(0 0 0 / 0.035) 1px 2px, transparent 2px 4px),
+    linear-gradient(180deg, #e6e8ec 0%, #b3b8bf 46%, #c9cdd3 54%, #8f949c 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -1px 0 rgb(0 0 0 / 0.4),
+    0 50px 90px -30px rgb(0 0 0 / 0.75),
+    0 14px 28px rgb(0 0 0 / 0.45);
+  transform-style: preserve-3d;
+}
+
+.screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4f5f7, #8a8f97 70%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 1px rgb(0 0 0 / 0.3);
+}
+.screw::after {
+  content: '';
+  position: absolute;
+  inset: 4px 1px;
+  background: rgb(0 0 0 / 0.45);
+  transform: rotate(35deg);
+}
+
+.acrylic {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: radial-gradient(ellipse 80% 75% at 50% 45%, #fdfdfb 0%, #f2f3f0 55%, #e2e4e1 100%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35), inset 0 3px 12px rgb(0 0 0 / 0.22);
+}
+
+.glare {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.32) 46%, rgb(255 255 255 / 0.08) 52%, transparent 60%);
+  mix-blend-mode: screen;
+}
+
+/* The phone icon tips over and back, hinting at the turn. */
+@keyframes rotate-hint {
+  0%, 30% { transform: rotate(0deg); }
+  55%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+.rotate-hint svg { animation: rotate-hint 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rotate-hint svg { animation: none; }
+}
