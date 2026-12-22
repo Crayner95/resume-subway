@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { IconArrowLeft, IconArrowRight, IconRotate } from '@tabler/icons-react'
+import { IconArrowLeft, IconArrowRight, IconChevronLeft, IconChevronRight, IconRotate } from '@tabler/icons-react'
 import { GapPrompt } from './components/GapPrompt'
 import { RotatePrompt } from './components/RotatePrompt'
 import { Prologue } from './components/Prologue'
@@ -154,24 +154,24 @@ function Ride() {
         </aside>
       )}
       {ready && touch && (
-        <div className="fixed inset-x-0 bottom-0 flex justify-center gap-3 px-4 pb-7 pt-10 short:inset-x-auto short:right-0 short:justify-end short:pb-4 short:pr-5 short:pt-0">
+        // Phones and tablets: restart, then back / forward chevrons. Dark glass, bottom right, clear of the card.
+        <nav
+          aria-label="Ride controls"
+          className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-[max(16px,env(safe-area-inset-right))] z-10 flex items-center gap-2"
+        >
+          <button type="button" onClick={restart} aria-label="Restart from the beginning" className="inline-flex size-12 items-center justify-center rounded-full border border-white/15 bg-[#14161b]/75 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_10px_24px_-10px_rgb(0_0_0/0.7)] backdrop-blur-xl active:scale-95 active:bg-[#14161b] mr-2 text-[#cdd0d6]">
+            <IconRotate size={20} stroke={2} aria-hidden />
+          </button>
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation()
               ctl.current?.back()
             }}
-            className="inline-flex h-12 min-w-24 items-center justify-center gap-1.5 rounded-full border border-[#cfd1d6] bg-white/90 px-5 font-bold text-ink shadow-[0_3px_0_#cfd1d6] backdrop-blur active:translate-y-0.5 active:shadow-none"
+            aria-label="Ride back"
+            className="inline-flex size-12 items-center justify-center rounded-full border border-white/15 bg-[#14161b]/75 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_10px_24px_-10px_rgb(0_0_0/0.7)] backdrop-blur-xl active:scale-95 active:bg-[#14161b]"
           >
-            <IconArrowLeft size={18} stroke={2.5} aria-hidden /> Back
-          </button>
-          <button
-            type="button"
-            onClick={restart}
-            aria-label="Restart from the beginning"
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#3a3e46] bg-[#24272d] font-bold text-[#e6e8ec] shadow-[0_3px_0_#0d0e10] active:translate-y-0.5 active:shadow-none"
-          >
-            <IconRotate size={20} stroke={2.25} aria-hidden />
+            <IconChevronLeft size={24} stroke={2.25} aria-hidden />
           </button>
           <button
             type="button"
@@ -179,11 +179,12 @@ function Ride() {
               e.stopPropagation()
               next()
             }}
-            className="inline-flex h-12 min-w-32 items-center justify-center gap-1.5 rounded-full bg-ink px-6 font-bold text-white shadow-[0_3px_0_#0b0c0f] active:translate-y-0.5 active:shadow-none"
+            aria-label="Ride forward"
+            className="inline-flex size-12 items-center justify-center rounded-full border border-white/15 bg-[#14161b]/75 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_10px_24px_-10px_rgb(0_0_0/0.7)] backdrop-blur-xl active:scale-95 active:bg-[#14161b]"
           >
-            Ride <IconArrowRight size={18} stroke={2.5} aria-hidden />
+            <IconChevronRight size={24} stroke={2.25} aria-hidden />
           </button>
-        </div>
+        </nav>
       )}
     </main>
   )

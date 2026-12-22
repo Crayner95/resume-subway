@@ -49,10 +49,10 @@ export function StationCard({ id }: { id: string | null }) {
     <aside
       ref={ref}
       aria-label="Station details"
-      className="invisible fixed inset-x-3 bottom-[100px] z-10 max-h-[46dvh] overflow-y-auto rounded-2xl border border-[#2c2f36] bg-[#14161b]/88 text-[#e6e8ec] opacity-0 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] backdrop-blur-md md:inset-x-auto md:bottom-auto md:left-12 md:top-1/2 md:max-h-[80dvh] md:w-[380px] md:-translate-y-1/2 short:left-4 short:max-h-[calc(100dvh-24px)] short:w-[340px]"
+      className="invisible fixed inset-x-3 bottom-[100px] z-10 max-h-[46dvh] overflow-y-auto rounded-2xl border border-[#2c2f36] bg-[#14161b]/88 text-[#e6e8ec] opacity-0 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] backdrop-blur-md md:inset-x-auto md:bottom-auto md:left-12 md:top-1/2 md:max-h-[80dvh] md:w-[380px] md:-translate-y-1/2 short:inset-y-0 short:left-0 short:max-h-none short:w-[340px] short:translate-y-0 short:rounded-none short:rounded-r-2xl short:border-y-0 short:border-l-0 short:pl-[env(safe-area-inset-left)]"
     >
       <div data-band className="h-2" style={{ background: band }} />
-      <div className="flex flex-col gap-4 px-6 pb-6 pt-5 short:gap-3 short:px-5 short:pb-4 short:pt-3.5">
+      <div className="flex flex-col gap-4 px-6 pb-6 pt-5 short:min-h-[calc(100%-8px)] short:justify-center short:gap-3 short:px-5 short:py-5">
         {s && (
           <>
             <div data-in className="flex items-center gap-2">
